@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ask Thyself — The first journal that asks the right question.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ASK THYSELF — mobile-first landing
+     Type: Cormorant Garamond (headings) · IBM Plex Sans (UI/body)
+     Breakpoint: mobile is the default; desktop enhances at ≥769px
+     ============================================================ */
+  :root{
+    --bg:        #F5F2ED;
+    --bg-2:      #EDE8DF;
+    --ink:       #1A1A1A;
+    --ink-2:     #4A463F;
+    --ink-3:     #8A857B;
+    --cream:     #FAF8F4;
+    --navy:      #3C4568;          /* the brand logo navy */
+    --pantone:   #3A211A;          /* Pantone 4975 C — brand colour chip */
+    --line:      rgba(26,26,26,0.14);
+    --line-soft: rgba(26,26,26,0.08);
+    --ease:      cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans:  "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  html{ scroll-behavior:smooth; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:400;
+    font-size:16px;
+    line-height:1.65;
+    letter-spacing:-0.002em;
+    overflow-x:hidden;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  ::selection{ background:var(--ink); color:var(--bg); }
+
+  /* ---------- shared type ---------- */
+  .eyebrow{
+    font-family:var(--sans);
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ink-2);
+  }
+  .eyebrow .dot{ display:inline-block; margin:0 .5em; opacity:.42; }
+
+  .display{
+    font-family:var(--serif);
+    font-weight:500;
+    line-height:1.02;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .display em{ font-style:italic; font-weight:500; }
+
+  .lede{
+    font-family:var(--sans);
+    font-weight:300;
+    color:var(--ink-2);
+    line-height:1.65;
+  }
+
+  /* ---------- layout helpers ---------- */
+  .wrap{ width:100%; padding:0 22px; }
+  .rule{ height:1px; background:var(--line); width:100%; }
+  .hairline{ height:1px; background:var(--line); width:100%; margin:0; }
+
+  /* ---------- buttons / CTAs ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:12px;
+    min-height:48px;
+    padding:13px 26px;
+    border-radius:999px;
+    font-family:var(--sans);
+    font-size:12px; font-weight:500;
+    letter-spacing:0.18em; text-transform:uppercase;
+    transition: background var(--ease) .4s, color var(--ease) .4s, border-color var(--ease) .4s;
+  }
+  .btn .arr{ position:relative; width:15px; height:1px; background:currentColor; display:inline-block; transition:transform var(--ease) .4s; }
+  .btn .arr::after{ content:""; position:absolute; right:0; top:-3px; width:7px; height:7px; border-top:1px solid currentColor; border-right:1px solid currentColor; transform:rotate(45deg); }
+  .btn:hover .arr{ transform:translateX(4px); }
+  .btn--solid{ background:var(--ink); color:var(--cream); border:1px solid var(--ink); }
+  .btn--solid:hover{ background:var(--pantone); border-color:var(--pantone); }
+  .btn--ghost{ border:1px solid currentColor; }
+  .btn--on-dark{ background:var(--cream); color:var(--ink); border:1px solid var(--cream); }
+  .btn--on-dark:hover{ background:transparent; color:var(--cream); }
+
+  /* ---------- reveal: soft fade-up, ~600ms ease-out, fires at 30% ---------- */
+  [data-reveal]{
+    opacity:0;
+    transform:translate3d(0,26px,0);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    will-change:opacity, transform;
+  }
+  [data-reveal].is-in{ opacity:1; transform:none; }
+  [data-reveal][data-delay="1"].is-in{ transition-delay:90ms; }
+  [data-reveal][data-delay="2"].is-in{ transition-delay:180ms; }
+  [data-reveal][data-delay="3"].is-in{ transition-delay:270ms; }
+  [data-reveal][data-delay="4"].is-in{ transition-delay:360ms; }
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  .nav{
+    position:fixed; inset:0 0 auto 0; z-index:60;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:13px 22px;
+    background:rgba(245,242,237,0.82);
+    backdrop-filter:saturate(140%) blur(12px);
+    -webkit-backdrop-filter:saturate(140%) blur(12px);
+    border-bottom:1px solid transparent;
+    transform:translateY(-110%);
+    transition: transform 600ms var(--ease-out), border-color 600ms var(--ease);
+  }
+  .nav.is-visible{ transform:none; border-bottom-color:var(--line-soft); }
+  .wordmark{ display:inline-flex; align-items:center; gap:9px; font-family:var(--sans); font-weight:500; letter-spacing:0.2em; font-size:11px; text-transform:uppercase; }
+  .wordmark .mark{ width:30px; height:30px; background:url("images/logo-dark.png") center/contain no-repeat; }
+  .nav-right{ display:flex; align-items:center; gap:30px; }
+  .nav-link{ font-family:var(--sans); font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-2); transition:color .3s var(--ease); }
+  .nav-link:hover{ color:var(--ink); }
+  .nav-begin{ display:none; }   /* hidden on mobile — sticky bar handles it */
+
+  /* ============================================================
+     HERO — MOBILE (default)
+     A contained banner, books readable, headline overlaid; then
+     subhead + Begin + cover strip flow below on solid ground.
+     ============================================================ */
+  .hero{ position:relative; }
+
+  .hero-photo{
+    position:relative;
+    width:100%;
+    height:74vh; min-height:520px; max-height:680px;
+    /* tight mobile crop: zoom toward the four journals on the table */
+    background-image:url("images/hero-salon.png");
+    background-repeat:no-repeat;
+    background-size:235%;
+    background-position:53% 64%;
+    overflow:hidden;
+  }
+  .hero-scrim{
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(10,9,8,0.62) 0%, rgba(10,9,8,0.30) 26%, rgba(10,9,8,0.04) 46%, rgba(10,9,8,0.00) 60%),
+      linear-gradient(0deg, rgba(10,9,8,0.30) 0%, rgba(10,9,8,0.00) 26%);
+  }
+  .hero-top{
+    position:absolute; left:0; right:0; top:0;
+    display:flex; flex-direction:column; gap:13px;
+    padding:26px 22px 0;
+  }
+  .hero-logo{
+    width:54px; height:54px;
+    background:url("images/logo-light.png") left center/contain no-repeat;
+  }
+  .hero-eyebrow{
+    color:rgba(250,248,244,0.92);
+    font-size:9.5px;
+    letter-spacing:0.16em;     /* tightened so the single line never wraps */
+    white-space:nowrap;
+  }
+  .hero h1{
+    margin:14px 0 0;
+    font-family:var(--serif);
+    font-weight:500;            /* smaller weight, two lines on a 390px screen */
+    font-size:30px;
+    line-height:1.07;
+    letter-spacing:-0.01em;
+    color:var(--cream);
+    max-width:13ch;
+    text-wrap:balance;
+  }
+  .hero h1 em{ font-style:italic; font-weight:500; }
+
+  /* below-image hero body (mobile) */
+  .hero-body{
+    padding:34px 22px 30px;
+  }
+  .hero-sub{
+    font-family:var(--sans);
+    font-weight:300;
+    font-size:16px;
+    line-height:1.65;          /* touch-friendly */
+    color:var(--ink-2);
+    margin:0 0 26px;
+    max-width:34ch;
+  }
+  .hero-body .btn{ width:100%; }
+
+  /* cover strip (mobile horizontal scroll) */
+  .strip-label{
+    margin:34px 0 14px;
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+  }
+  .strip-label .eyebrow{ color:var(--ink-3); }
+  .strip-hint{ font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-3); }
+
+  .strip{
+    display:flex; gap:14px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:2px 22px 8px;
+    margin:0 -22px;            /* bleed to screen edges */
+    scrollbar-width:none;
+  }
+  .strip::-webkit-scrollbar{ display:none; }
+
+  .jcard{ scroll-snap-align:start; flex:0 0 auto; }
+  .jcover{
+    --cs:0.50;                 /* scale of the salon-photo crop */
+    width: calc(var(--cw) * var(--cs) * 1px);
+    height: calc(var(--ch) * var(--cs) * 1px);
+    background-image:url("images/hero-salon.png");
+    background-repeat:no-repeat;
+    background-size: calc(2048 * var(--cs) * 1px) auto;
+    background-position: calc(var(--cx) * var(--cs) * -1px) calc(var(--cy) * var(--cs) * -1px);
+    box-shadow: 0 18px 40px -18px rgba(20,16,12,0.5);
+  }
+  .jcard{
+    width: calc(var(--cw) * var(--cs, 0.50) * 1px);
+  }
+  .jcard-btn{
+    display:block; width:100%; text-align:left;
+    padding:0;
+  }
+  .jcard-meta{
+    margin-top:12px; min-height:44px;
+  }
+  .jcard-name{
+    font-family:var(--sans); font-size:11px; font-weight:500;
+    letter-spacing:0.14em; text-transform:uppercase; color:var(--ink);
+    display:flex; align-items:center; gap:8px;
+  }
+  .jcard-tag{ font-size:9px; letter-spacing:0.12em; color:var(--ink-3); border:1px solid var(--line); border-radius:999px; padding:2px 7px; }
+  .jcard-tag.is-live{ color:var(--pantone); border-color:rgba(58,33,26,0.35); }
+  .jcard-desc{
+    font-family:var(--sans); font-size:12.5px; font-weight:300; line-height:1.5;
+    color:var(--ink-2); margin-top:7px;
+    max-height:0; opacity:0; overflow:hidden;
+    transition: max-height .5s var(--ease-out), opacity .4s var(--ease-out), margin-top .4s var(--ease-out);
+  }
+  .jcard.is-open .jcard-desc{ max-height:120px; opacity:1; }
+  .jcard.is-open .jcard-name{ color:var(--ink); }
+
+  /* ============================================================
+     SECTION scaffolding
+     ============================================================ */
+  section.band{ padding:72px 0; }
+  .kicker{ margin-bottom:22px; color:var(--ink-3); }
+
+  /* WHAT THIS IS */
+  .what p{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:30px;
+    line-height:1.18;
+    letter-spacing:-0.012em;
+    margin:0 0 34px;
+    max-width:20ch;
+    text-wrap:balance;
+  }
+  .what p em{ font-style:italic; }
+  .what .sub{
+    font-family:var(--sans); font-weight:300; font-size:15px; line-height:1.65;
+    color:var(--ink-2); max-width:38ch; margin:0;
+  }
+
+  /* WHY WEALTH FIRST */
+  .why{ background:var(--bg-2); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .why .chapter{ font-family:var(--sans); font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--pantone); margin-bottom:20px; }
+  .why h2{
+    font-family:var(--serif); font-weight:500; font-size:34px; line-height:1.06;
+    letter-spacing:-0.012em; margin:0 0 26px; max-width:14ch; text-wrap:balance;
+  }
+  .why h2 em{ font-style:italic; }
+  .why p{ font-family:var(--sans); font-weight:300; font-size:16px; line-height:1.65; color:var(--ink-2); margin:0 0 18px; max-width:40ch; }
+  .why p:last-child{ margin-bottom:0; }
+
+  /* THE FOUR-SERIES ECOSYSTEM */
+  .eco h2{ font-family:var(--serif); font-weight:500; font-size:32px; line-height:1.06; letter-spacing:-0.012em; margin:0 0 12px; max-width:16ch; text-wrap:balance; }
+  .eco h2 em{ font-style:italic; }
+  .eco .eco-intro{ font-family:var(--sans); font-weight:300; font-size:15px; line-height:1.6; color:var(--ink-2); max-width:40ch; margin:0 0 40px; }
+  .eco-list{ display:flex; flex-direction:column; gap:34px; }
+  .eco-item{ display:grid; grid-template-columns: 96px 1fr; gap:20px; align-items:start; }
+  .eco-item .jcover{ --cs:0.345; }
+  .eco-body .num{ font-family:var(--serif); font-style:italic; font-size:16px; color:var(--ink-3); }
+  .eco-body h3{ font-family:var(--sans); font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; margin:6px 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .eco-status{ font-family:var(--sans); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink-3); }
+  .eco-status.is-live{ color:var(--cream); background:var(--pantone); border-color:var(--pantone); }
+  .eco-body p{ font-family:var(--sans); font-weight:300; font-size:14px; line-height:1.55; color:var(--ink-2); margin:0; max-width:42ch; }
+
+  /* HOW IT WORKS */
+  .how{ background:var(--bg-2); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft); }
+  .how h2{ font-family:var(--serif); font-weight:500; font-size:32px; line-height:1.06; letter-spacing:-0.012em; margin:0 0 40px; max-width:14ch; text-wrap:balance; }
+  .how h2 em{ font-style:italic; }
+  .steps{ border-top:1px solid var(--line); }
+  .step{ display:grid; grid-template-columns:42px 1fr; gap:18px; padding:26px 0; border-bottom:1px solid var(--line); align-items:start; }
+  .step .num{ font-family:var(--serif); font-style:italic; font-size:22px; line-height:1; color:var(--ink-3); padding-top:2px; }
+  .step .t{ font-family:var(--sans); font-size:11.5px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink); margin-bottom:7px; }
+  .step .d{ font-family:var(--sans); font-weight:300; font-size:14.5px; line-height:1.6; color:var(--ink-2); max-width:42ch; }
+
+  /* DATA PROMISE */
+  .promise{ text-align:left; }
+  .promise p{
+    font-family:var(--serif); font-weight:500; font-size:29px; line-height:1.18;
+    letter-spacing:-0.01em; margin:0; max-width:20ch; text-wrap:balance;
+  }
+  .promise p em{ font-style:italic; }
+  .promise ul{ list-style:none; margin:34px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
+  .promise li{ font-family:var(--sans); font-weight:300; font-size:14.5px; line-height:1.5; color:var(--ink-2); display:flex; gap:13px; align-items:flex-start; }
+  .promise li::before{ content:""; flex:none; width:16px; height:1px; background:var(--ink-2); margin-top:.85em; opacity:.7; }
+
+  /* PREORDER */
+  .preorder{ background:var(--bg-2); border-top:1px solid var(--line-soft); }
+  .preorder .head h2{ font-family:var(--serif); font-weight:500; font-size:36px; line-height:1.04; letter-spacing:-0.012em; margin:0 0 16px; max-width:14ch; text-wrap:balance; }
+  .preorder .head h2 em{ font-style:italic; }
+  .preorder .head .meta{ font-family:var(--sans); font-weight:300; font-size:14px; line-height:1.6; color:var(--ink-2); max-width:38ch; margin:0 0 44px; }
+  .tiers{ display:flex; flex-direction:column; gap:18px; }
+  .tier{
+    position:relative; background:var(--bg); border:1px solid var(--line);
+    padding:30px 26px; display:flex; flex-direction:column;
+  }
+  .tier.is-featured{ background:var(--ink); color:var(--cream); border-color:var(--ink); }
+  .tier-tag{ position:absolute; top:20px; right:24px; font-family:var(--sans); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-3); }
+  .tier.is-featured .tier-tag{ color:rgba(250,248,244,0.6); }
+  .tier-name{ font-family:var(--sans); font-size:10.5px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-2); margin-bottom:18px; }
+  .tier.is-featured .tier-name{ color:rgba(250,248,244,0.66); }
+  .tier-headline{ font-family:var(--serif); font-weight:500; font-size:25px; line-height:1.08; letter-spacing:-0.01em; margin:0 0 12px; max-width:18ch; }
+  .tier-headline em{ font-style:italic; }
+  .tier-meta{ font-family:var(--sans); font-weight:300; font-size:13.5px; line-height:1.55; color:var(--ink-2); margin:0; max-width:36ch; }
+  .tier.is-featured .tier-meta{ color:rgba(250,248,244,0.78); }
+  .tier-list{ list-style:none; margin:22px 0 0; padding:0; display:flex; flex-direction:column; gap:11px; font-family:var(--sans); font-size:13px; font-weight:300; color:var(--ink-2); }
+  .tier.is-featured .tier-list{ color:rgba(250,248,244,0.82); }
+  .tier-list li{ display:flex; gap:12px; align-items:flex-start; }
+  .tier-list li::before{ content:""; flex:none; width:14px; height:1px; background:currentColor; margin-top:.75em; opacity:.6; }
+  .tier-foot{ margin-top:26px; padding-top:24px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:18px; }
+  .tier.is-featured .tier-foot{ border-color:rgba(250,248,244,0.18); }
+  .tier-price-row{ display:flex; align-items:baseline; justify-content:space-between; gap:14px; }
+  .tier-price{ font-family:var(--serif); font-weight:500; font-size:46px; line-height:1; letter-spacing:-0.02em; }
+  .tier-price small{ font-size:.42em; vertical-align:0.62em; opacity:.6; margin-right:.12em; }
+  .tier-shipped{ font-family:var(--sans); font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-3); text-align:right; max-width:13ch; }
+  .tier.is-featured .tier-shipped{ color:rgba(250,248,244,0.55); }
+  .tier-note{ font-family:var(--sans); font-size:12px; font-weight:300; line-height:1.5; color:var(--ink-2); }
+  .tier.is-featured .tier-note{ color:rgba(250,248,244,0.72); }
+  .tier-note strong{ font-weight:500; color:var(--ink); }
+  .tier.is-featured .tier-note strong{ color:var(--cream); }
+  .tier .btn{ width:100%; }
+  .preorder-final{ margin-top:48px; display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+  .preorder-final .line{ font-family:var(--serif); font-style:italic; font-weight:500; font-size:22px; color:var(--ink); }
+
+  /* FOOTER */
+  footer{ background:var(--bg); border-top:1px solid var(--line); padding:56px 0 36px; }
+  .foot-top{ display:flex; flex-direction:column; gap:34px; }
+  .foot-wordmark{ display:flex; align-items:center; gap:11px; font-family:var(--sans); font-weight:500; letter-spacing:0.2em; font-size:11px; text-transform:uppercase; }
+  .foot-wordmark .mark{ width:34px; height:34px; background:url("images/logo-dark.png") center/contain no-repeat; }
+  .foot-cols{ display:flex; flex-wrap:wrap; gap:34px 48px; }
+  .foot-col{ display:flex; flex-direction:column; gap:11px; font-family:var(--sans); font-size:13.5px; font-weight:300; color:var(--ink-2); }
+  .foot-col .lbl{ font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--ink-3); margin-bottom:5px; }
+  .foot-col a:hover{ color:var(--ink); }
+  .chip{ display:flex; align-items:center; gap:12px; }
+  .chip-swatch{ width:34px; height:34px; border-radius:3px; background:var(--pantone); border:1px solid rgba(0,0,0,0.12); flex:none; }
+  .chip-meta{ display:flex; flex-direction:column; gap:2px; }
+  .chip-meta .c1{ font-family:var(--sans); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink-2); }
+  .chip-meta .c2{ font-family:var(--sans); font-size:10px; letter-spacing:0.12em; color:var(--ink-3); }
+  .foot-base{ display:flex; flex-direction:column; gap:12px; margin-top:48px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--sans); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink-3); }
+
+  /* ============================================================
+     STICKY MOBILE BOTTOM CTA — appears after the hero
+     ============================================================ */
+  .sticky-cta{
+    position:fixed; left:0; right:0; bottom:0; z-index:55;
+    padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(245,242,237,0.72);
+    backdrop-filter:saturate(150%) blur(16px);
+    -webkit-backdrop-filter:saturate(150%) blur(16px);
+    border-top:1px solid var(--line-soft);
+    transform:translateY(120%);
+    transition:transform 520ms var(--ease-out);
+  }
+  .sticky-cta.is-visible{ transform:none; }
+  .sticky-cta .btn{ width:100%; }
+
+  .only-desktop{ display:none !important; }
+
+  /* ============================================================
+     DESKTOP (≥769px) — its own composition, not a stretched phone
+     ============================================================ */
+  @media (min-width:769px){
+    body{ font-size:18px; }
+    .wrap{ padding:0 clamp(40px, 5.4vw, 96px); max-width:1600px; margin:0 auto; }
+    .only-desktop{ display:revert !important; }
+    .only-mobile{ display:none !important; }
+
+    .nav{ padding:18px clamp(40px, 5.4vw, 96px); }
+    .nav-begin{ display:inline-flex; }
+    .nav .btn{ min-height:42px; padding:11px 22px; }
+
+    /* HERO: full-viewport, salon shown wide, content overlaid lower-left */
+    .hero-photo{
+      height:100vh; min-height:760px; max-height:none;
+      background-size:cover;
+      background-position:center 62%;
+    }
+    .hero-scrim{
+      background:
+        linear-gradient(90deg, rgba(10,9,8,0.58) 0%, rgba(10,9,8,0.34) 24%, rgba(10,9,8,0.06) 46%, rgba(10,9,8,0) 60%),
+        linear-gradient(180deg, rgba(10,9,8,0.34) 0%, rgba(10,9,8,0) 34%);
+    }
+    .hero-top{ padding:36px clamp(40px,5.4vw,96px) 0; gap:0; }
+    .hero-logo{ width:84px; height:84px; }
+    .hero-eyebrow{ font-size:11px; letter-spacing:0.2em; margin-top:18px; }
+    .hero-overlay{
+      position:absolute; left:0; bottom:0;
+      padding:0 clamp(40px,5.4vw,96px) clamp(64px,9vh,110px);
+      max-width:760px;
+    }
+    .hero-overlay h1{
+      font-family:var(--serif); font-weight:500;
+      font-size:clamp(46px, 5vw, 76px); line-height:0.99; letter-spacing:-0.018em;
+      color:var(--cream); margin:0 0 24px; max-width:16ch; text-wrap:balance;
+    }
+    .hero-overlay h1 em{ font-style:italic; }
+    .hero-overlay .hero-sub{ color:rgba(250,248,244,0.86); font-size:17px; max-width:42ch; margin:0 0 30px; }
+    .hero-overlay .btn{ width:auto; }
+
+    section.band{ padding:clamp(120px,16vh,200px) 0; }
+    .kicker{ margin-bottom:40px; }
+
+    .what{ display:grid; }
+    .what-inner{ display:grid; grid-template-columns: 1.2fr 1fr; gap:clamp(48px,7vw,120px); align-items:end; }
+    .what p{ font-size:clamp(40px,4vw,62px); line-height:1.08; margin:0; max-width:none; }
+    .what .sub{ font-size:17px; max-width:34ch; }
+
+    .why-inner{ display:grid; grid-template-columns: 1fr 1fr; gap:clamp(48px,7vw,120px); align-items:start; }
+    .why h2{ font-size:clamp(40px,4.2vw,68px); margin:0; }
+    .why .chapter{ margin-bottom:0; }
+    .why-copy p{ font-size:17px; }
+
+    .eco h2{ font-size:clamp(40px,4vw,60px); }
+    .eco .eco-intro{ font-size:17px; margin-bottom:64px; }
+    .eco-list{ display:grid; grid-template-columns: repeat(4, 1fr); gap:clamp(24px,2.6vw,44px); }
+    .eco-item{ display:flex; flex-direction:column; gap:0; }
+    .eco-item .jcover{ --cs:0.62; margin-bottom:24px; }
+    .eco-body .num{ font-size:18px; }
+    .eco-body h3{ font-size:12px; margin-top:14px; }
+    .eco-body p{ font-size:14.5px; }
+
+    .how-inner{ display:grid; grid-template-columns: 1fr 1.15fr; gap:clamp(56px,7vw,120px); align-items:start; }
+    .how h2{ font-size:clamp(40px,4.2vw,66px); margin:0; }
+    .how .steps{ margin-top:0; }
+    .step{ grid-template-columns:56px 1fr; padding:30px 0; }
+    .step .num{ font-size:26px; }
+    .step .d{ font-size:16px; }
+
+    .promise-inner{ display:grid; grid-template-columns: 1.1fr 1fr; gap:clamp(48px,7vw,120px); align-items:start; }
+    .promise p{ font-size:clamp(36px,3.6vw,52px); margin:0; max-width:none; }
+    .promise ul{ margin-top:6px; }
+    .promise li{ font-size:16px; }
+
+    .preorder .head{ display:grid; grid-template-columns: 1.4fr 1fr; gap:clamp(40px,5vw,80px); align-items:end; margin-bottom:clamp(64px,9vh,110px); }
+    .preorder .head h2{ font-size:clamp(44px,4.6vw,76px); margin:0; }
+    .preorder .head .meta{ margin:0; justify-self:end; text-align:right; }
+    .tiers{ display:grid; grid-template-columns: 1fr 1fr; gap:clamp(24px,2.6vw,40px); }
+    .tier{ padding:clamp(36px,3vw,52px); min-height:560px; }
+    .tier-headline{ font-size:clamp(28px,2.4vw,40px); }
+    .tier-price{ font-size:clamp(48px,3.4vw,60px); }
+    .preorder-final{ align-items:center; text-align:center; margin-top:64px; }
+    .preorder-final .line{ font-size:26px; }
+
+    .foot-top{ flex-direction:row; justify-content:space-between; align-items:flex-start; gap:clamp(40px,6vw,96px); }
+    .foot-cols{ flex-wrap:nowrap; gap:clamp(40px,5vw,80px); }
+    .foot-base{ flex-direction:row; justify-content:space-between; align-items:center; margin-top:72px; }
+  }
+
+  @media (min-width:769px){
+    .sticky-cta{ display:none !important; }   /* desktop uses nav + hero Begin */
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ transition-duration:0.001ms !important; animation-duration:0.001ms !important; }
+    [data-reveal]{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav" data-screen-label="Nav">
+  <a href="#top" class="wordmark" aria-label="Ask Thyself — home">
+    <span class="mark" aria-hidden="true"></span>
+    <span>Ask&nbsp;Thyself</span>
+  </a>
+  <nav class="nav-right">
+    <a href="#ecosystem" class="nav-link only-desktop">The series</a>
+    <a href="#how" class="nav-link only-desktop">How it works</a>
+    <a href="#preorder" class="nav-link only-desktop">Preorder</a>
+    <a href="/app" class="btn btn--solid nav-begin">
+      <span>Begin</span><span class="arr" aria-hidden="true"></span>
+    </a>
+  </nav>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" data-screen-label="Hero">
+  <div class="hero-photo" role="img" aria-label="Four Ask Thyself journals arranged on a marble table in a panelled salon.">
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-top">
+      <span class="hero-logo only-mobile" role="img" aria-label="Ask Thyself" style="display:block;"></span>
+      <div class="hero-logo only-desktop" role="img" aria-label="Ask Thyself"></div>
+      <div class="eyebrow hero-eyebrow">First Drop&nbsp;·&nbsp;Preorder Open&nbsp;·&nbsp;Sales June&nbsp;1</div>
+      <!-- MOBILE headline overlay -->
+      <h1 class="only-mobile">The first journal that asks the <em>right</em> question.</h1>
+    </div>
+
+    <!-- DESKTOP overlay: headline + subhead + Begin -->
+    <div class="hero-overlay only-desktop">
+      <h1>The first journal that asks the <em>right</em> question.</h1>
+      <p class="hero-sub">A physical journal and an AI companion that listens to your context. The journal is the same for everyone; the questions are only for you.</p>
+      <a href="/app" class="btn btn--on-dark">
+        <span>Begin</span><span class="arr" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MOBILE body: subhead, Begin, cover strip -->
+  <div class="hero-body only-mobile">
+    <p class="hero-sub">A physical journal and an AI companion that listens to your context. The journal is the same for everyone; the questions are only for you.</p>
+    <a href="/app" class="btn btn--solid">
+      <span>Begin</span><span class="arr" aria-hidden="true"></span>
+    </a>
+
+    <div class="strip-label">
+      <span class="eyebrow">The four volumes</span>
+      <span class="strip-hint">Tap a cover →</span>
+    </div>
+    <div class="strip" id="strip" role="list" aria-label="The four journal volumes">
+      <!-- Wealth (live) -->
+      <div class="jcard" role="listitem" style="--cs:0.50;">
+        <button class="jcard-btn" aria-expanded="false">
+          <span class="jcover" style="--cx:533;--cy:556;--cw:276;--ch:398;" aria-hidden="true"></span>
+          <span class="jcard-meta">
+            <span class="jcard-name">About Wealth <span class="jcard-tag is-live">Now</span></span>
+            <span class="jcard-desc">Not about money. About balance, freedom, and the feelings underneath.</span>
+          </span>
+        </button>
+      </div>
+      <!-- Self -->
+      <div class="jcard" role="listitem" style="--cs:0.50;">
+        <button class="jcard-btn" aria-expanded="false">
+          <span class="jcover" style="--cx:820;--cy:550;--cw:278;--ch:404;" aria-hidden="true"></span>
+          <span class="jcard-meta">
+            <span class="jcard-name">About Self <span class="jcard-tag">Next</span></span>
+            <span class="jcard-desc">The one conversation you never quite finish. We help you keep it going.</span>
+          </span>
+        </button>
+      </div>
+      <!-- Love -->
+      <div class="jcard" role="listitem" style="--cs:0.50;">
+        <button class="jcard-btn" aria-expanded="false">
+          <span class="jcover" style="--cx:1106;--cy:556;--cw:276;--ch:398;" aria-hidden="true"></span>
+          <span class="jcard-meta">
+            <span class="jcard-name">About Love <span class="jcard-tag">Next</span></span>
+            <span class="jcard-desc">The questions you'd ask if you were brave enough to sit still with them.</span>
+          </span>
+        </button>
+      </div>
+      <!-- Health -->
+      <div class="jcard" role="listitem" style="--cs:0.50;">
+        <button class="jcard-btn" aria-expanded="false">
+          <span class="jcover" style="--cx:1390;--cy:550;--cw:300;--ch:404;" aria-hidden="true"></span>
+          <span class="jcard-meta">
+            <span class="jcard-name">About Health <span class="jcard-tag">Next</span></span>
+            <span class="jcard-desc">Not a diet. Not a streak. A standing conversation with the body you live in.</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHAT THIS IS ======================= -->
+<section class="band what" id="what" data-screen-label="What this is">
+  <div class="wrap">
+    <div class="what-inner">
+      <p class="display" data-reveal>A physical journal and an <em>AI companion</em> that listens to your context.</p>
+      <p class="sub" data-reveal data-delay="1">The journal is the same for everyone. The questions are only for you — drawn from the life you're actually living.</p>
+    </div>
+  </div>
+</section>
+<div class="hairline" role="presentation"></div>
+
+<!-- ====================== WHY WEALTH FIRST ===================== -->
+<section class="band why" id="why" data-screen-label="Why Wealth first">
+  <div class="wrap">
+    <div class="why-inner">
+      <div data-reveal>
+        <div class="chapter">Chapter One of Four</div>
+        <h2>Why we start with <em>Wealth</em>.</h2>
+      </div>
+      <div class="why-copy" data-reveal data-delay="1">
+        <p>Ask Thyself is a four-part series — Wealth, Health, Self, Love. We're opening with the first chapter rather than all of it at once, so each volume arrives finished, not rushed.</p>
+        <p>And Wealth isn't about money. It's about balance, freedom, and the quiet feelings underneath the number — the ones you rarely sit still long enough to name.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOUR-SERIES ECOSYSTEM ================== -->
+<section class="band eco" id="ecosystem" data-screen-label="The series">
+  <div class="wrap">
+    <div data-reveal>
+      <div class="eyebrow kicker">The series</div>
+      <h2>Four volumes. <em>One</em> continuing conversation.</h2>
+      <p class="eco-intro">Each title is its own object and its own companion. Wealth ships first; the rest follow, one finished volume at a time.</p>
+    </div>
+
+    <div class="eco-list">
+      <!-- Wealth -->
+      <div class="eco-item" data-reveal>
+        <span class="jcover" style="--cx:533;--cy:556;--cw:276;--ch:398;" aria-hidden="true"></span>
+        <div class="eco-body">
+          <span class="num">I</span>
+          <h3>About Wealth <span class="eco-status is-live">Ships first</span></h3>
+          <p>Balance, freedom, and what you're actually chasing — beneath the number.</p>
+        </div>
+      </div>
+      <!-- Health -->
+      <div class="eco-item" data-reveal data-delay="1">
+        <span class="jcover" style="--cx:1390;--cy:550;--cw:300;--ch:404;" aria-hidden="true"></span>
+        <div class="eco-body">
+          <span class="num">II</span>
+          <h3>About Health <span class="eco-status">Coming next</span></h3>
+          <p>Not a diet, not a streak — a standing conversation with the body you live in.</p>
+        </div>
+      </div>
+      <!-- Self -->
+      <div class="eco-item" data-reveal data-delay="2">
+        <span class="jcover" style="--cx:820;--cy:550;--cw:278;--ch:404;" aria-hidden="true"></span>
+        <div class="eco-body">
+          <span class="num">III</span>
+          <h3>About Self <span class="eco-status">Coming next</span></h3>
+          <p>The one conversation you never quite finish. The journal helps you keep it going.</p>
+        </div>
+      </div>
+      <!-- Love -->
+      <div class="eco-item" data-reveal data-delay="3">
+        <span class="jcover" style="--cx:1106;--cy:556;--cw:276;--ch:398;" aria-hidden="true"></span>
+        <div class="eco-body">
+          <span class="num">IV</span>
+          <h3>About Love <span class="eco-status">Coming next</span></h3>
+          <p>The questions you'd ask if you were brave enough to sit still with them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== HOW IT WORKS ====================== -->
+<section class="band how" id="how" data-screen-label="How it works">
+  <div class="wrap">
+    <div class="how-inner">
+      <h2 class="display" data-reveal>A beautiful object that becomes <em>yours</em>.</h2>
+      <div class="steps" data-reveal data-delay="1">
+        <div class="step">
+          <div class="num">i.</div>
+          <div>
+            <div class="t">Buy the journal</div>
+            <div class="d">Cloth-bound, smyth-sewn, printed on uncoated stock. A finished thing that stands on its own — no subscription required.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">ii.</div>
+          <div>
+            <div class="t">Onboard the app with your context</div>
+            <div class="d">A short onboarding teaches the companion your situation — your work, your people, the year you're in.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">iii.</div>
+          <div>
+            <div class="t">Open the journal — it reflects you back</div>
+            <div class="d">Each day, the app reflects your own questions back to you, written for your life. The same pages; questions only you would be asked.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DATA PROMISE ========================= -->
+<section class="band promise" id="promise" data-screen-label="Our promise on your data">
+  <div class="wrap">
+    <div class="promise-inner">
+      <p class="display" data-reveal>Your reflections are <em>yours</em>. That isn't a setting — it's the premise.</p>
+      <ul data-reveal data-delay="1">
+        <li>Never sold — not your words, not your patterns, not your silences.</li>
+        <li>Never used for advertising, ever.</li>
+        <li>Never shared with third parties.</li>
+        <li>Your words never train anyone else's AI.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PREORDER ========================= -->
+<section class="band preorder" id="preorder" data-screen-label="Preorder">
+  <div class="wrap">
+    <div class="head">
+      <div data-reveal>
+        <div class="eyebrow kicker">First Drop&nbsp;·&nbsp;Pricing Locked</div>
+        <h2>Reserve <em>Wealth</em> now.</h2>
+      </div>
+      <div class="meta" data-reveal data-delay="1">
+        Only Wealth ships first. The bundle ships as each title releases, one finished volume at a time. Preorder closes June&nbsp;1, 2026.
+      </div>
+    </div>
+
+    <div class="tiers">
+      <!-- Single -->
+      <div class="tier" data-reveal>
+        <div class="tier-tag">01</div>
+        <div class="tier-name">Single journal</div>
+        <h3 class="tier-headline"><em>About Wealth</em> — the first volume.</h3>
+        <p class="tier-meta">One cloth-bound journal with app pairing. Ships from June 1.</p>
+        <ul class="tier-list">
+          <li>The Wealth volume, cloth-bound</li>
+          <li>App pairing included, no subscription</li>
+          <li>Ships first, from June 1, worldwide</li>
+        </ul>
+        <div class="tier-foot">
+          <div class="tier-price-row">
+            <div class="tier-price"><small>€</small>32</div>
+            <div class="tier-shipped">Free shipping over €60</div>
+          </div>
+          <p class="tier-note"><strong>Refundable until June 30.</strong> Your words never train anyone else's AI.</p>
+          <a href="/app" class="btn btn--ghost">
+            <span>Begin — €32</span><span class="arr" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bundle -->
+      <div class="tier is-featured" data-reveal data-delay="1">
+        <div class="tier-tag">02 · Best value</div>
+        <div class="tier-name">The four-pack bundle</div>
+        <h3 class="tier-headline">All four volumes. <em>One</em> continuing series.</h3>
+        <p class="tier-meta">Wealth ships first; Health, Self and Love arrive as each releases — at the locked bundle price.</p>
+        <ul class="tier-list">
+          <li>All four volumes: Wealth, Health, Self, Love</li>
+          <li>Wealth ships first — the rest as they release</li>
+          <li>App pairing across every volume, no subscription</li>
+          <li>Price locked today against future releases</li>
+        </ul>
+        <div class="tier-foot">
+          <div class="tier-price-row">
+            <div class="tier-price"><small>€</small>99</div>
+            <div class="tier-shipped">Free shipping worldwide</div>
+          </div>
+          <p class="tier-note"><strong>Refundable until June 30.</strong> Your words never train anyone else's AI.</p>
+          <a href="/app" class="btn btn--on-dark">
+            <span>Begin — €99</span><span class="arr" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="preorder-final" data-reveal>
+      <span class="line">Begin with the first question.</span>
+      <a href="/app" class="btn btn--solid">
+        <span>Begin</span><span class="arr" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= FOOTER =========================== -->
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-wordmark"><span class="mark" aria-hidden="true"></span>Ask&nbsp;Thyself</div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <span class="lbl">The series</span>
+          <a href="#ecosystem">The four volumes</a>
+          <a href="#how">How it works</a>
+          <a href="#preorder">Preorder</a>
+        </div>
+        <div class="foot-col">
+          <span class="lbl">Reach us</span>
+          <a href="mailto:hello@askthyself.co">hello@askthyself.co</a>
+          <a href="#">Instagram</a>
+          <a href="#">Substack</a>
+        </div>
+        <div class="foot-col">
+          <span class="lbl">Brand colour</span>
+          <div class="chip">
+            <div class="chip-swatch" aria-hidden="true"></div>
+            <div class="chip-meta">
+              <span class="c1">Pantone 4975 C</span>
+              <span class="c2">The house oxblood</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© Ask Thyself 2026</span>
+      <span>Privacy · Terms · Refunds</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== STICKY MOBILE CTA ===================== -->
+<div class="sticky-cta only-mobile" id="stickyCta" aria-hidden="true">
+  <a href="/app" class="btn btn--solid">
+    <span>Begin</span><span class="arr" aria-hidden="true"></span>
+  </a>
+</div>
+
+<script>
+(function(){
+  /* ---------- fade-up reveal: ~600ms, fires at 30% in view ---------- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.3 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* ---------- nav + sticky CTA appear after the hero ---------- */
+  var nav = document.getElementById('nav');
+  var sticky = document.getElementById('stickyCta');
+  var hero = document.querySelector('.hero');
+
+  function onScroll(){
+    var past = hero ? (hero.getBoundingClientRect().bottom < 72) : (window.scrollY > 200);
+    nav.classList.toggle('is-visible', past);
+    if (sticky) sticky.classList.toggle('is-visible', past);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---------- cover strip: tap a cover to reveal its card ---------- */
+  var cards = document.querySelectorAll('.jcard');
+  cards.forEach(function(card){
+    var btn = card.querySelector('.jcard-btn');
+    btn.addEventListener('click', function(){
+      var open = card.classList.contains('is-open');
+      cards.forEach(function(c){
+        c.classList.remove('is-open');
+        var b = c.querySelector('.jcard-btn'); if (b) b.setAttribute('aria-expanded','false');
+      });
+      if (!open){ card.classList.add('is-open'); btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
